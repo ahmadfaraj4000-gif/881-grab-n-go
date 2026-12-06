@@ -59,3 +59,17 @@ html body .mn-header .mn-trigger {position:static;display:flex!important;flex-di
     opacity: 1 !important;
   }
 }
+
+@media (min-width:961px) {
+  .mn-header .mn-bar {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .mn-header .mn-brand {justify-self:start}
+  .mn-header .mn-desktop-actions {justify-self:end}
+}
+@media (max-width:960px) {
+  .mn-header .mn-desktop-actions {display:none}
+}
+@media (min-width:961px) and (max-width:1090px) {
+  .mn-header .mn-bar {width:96vw;gap:8px}
+  .mn-header .mn-desktop {gap:14px}
+  .mn-header .mn-desktop-actions .btn {padding-inline:16px}
+}

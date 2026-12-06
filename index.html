@@ -28,8 +28,9 @@
     .brand{display:flex;align-items:center;gap:12px;font-weight:850}
     .brand img{width:50px;height:50px;border-radius:50%;object-fit:contain;background:white}
     .links{display:flex;align-items:center;gap:24px;font-size:15px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:14px;border:1px solid var(--black);background:var(--black);color:white;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.14);transition:transform .2s ease,box-shadow .2s ease}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:999px;border:1px solid var(--black);background:var(--black);color:white;font-weight:800;text-align:center;transition:background-color .15s ease}
+    .btn.primary:hover{background:var(--green-dark);border-color:var(--green-dark)}
+    .btn.light:hover{background:#eef4ee}
     .btn.primary{background:var(--green);border-color:var(--green)}
     .btn.light{background:white;color:var(--black);border-color:rgba(0,0,0,.1);box-shadow:none}
     .menuBtn{display:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:white;font-size:20px;font-weight:900}
@@ -188,8 +189,29 @@
       .heroSpotlight strong{font-size:25px}
       .heroSlides{height:320px}
     }
+.visitSection{padding:52px 0;scroll-margin-top:100px}
+.visitPanel{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;padding:40px;background:#e8f2e8;border-radius:24px;color:var(--black)}
+.visitEyebrow{margin:0 0 16px;font-size:11px;line-height:1.5;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--green-dark)}
+.visitDetails h2{margin:0 0 30px;font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-.045em;font-weight:850}
+.visitContact{display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-style:normal;font-size:16px;line-height:1.6;color:var(--muted)}
+.visitContact a{text-decoration:underline;text-decoration-color:#94b79a;text-underline-offset:5px}
+
+.visitDirections{margin-top:22px;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--green);color:var(--green-dark);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.visitPanel a:hover{color:var(--green-dark);text-decoration-color:currentColor}
+.visitPanel a:focus-visible{outline:3px solid var(--green-dark);outline-offset:6px;border-radius:2px}
+.visitHours h3{margin:0 0 19px;font-size:22px;line-height:1.3;letter-spacing:-.035em;font-weight:800}
+.visitHours table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.visitHours th{padding:10px 16px 10px 0;text-align:left;color:var(--muted);font-weight:400}
+.visitHours td{padding:10px 0;text-align:right;white-space:nowrap;color:var(--black);font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+  .visitSection{padding:28px 0}
+  .visitPanel{grid-template-columns:1fr;gap:36px;padding:28px 24px;border-radius:24px}
+  .visitDetails h2{margin-bottom:24px}
+  .visitContact{font-size:15px}
+  .visitHours h3{margin-bottom:16px}
+}
   </style>
-<link rel="stylesheet" href="./assets/site-menu.css?v=7a3dd1a30f96">
+<link rel="stylesheet" href="./assets/site-menu.css?v=d63cf0feaadc">
 </head>
 <body>
   <header class="top">
@@ -231,8 +253,6 @@
           </div>
           <div class="heroActions">
             <a class="btn primary" href="https://toast.app/r/881-grab-go/order">Order Online</a>
-            <a class="btn light" href="#featured">Best Sellers</a>
-            <a class="btn light" href="tel:+18603082393">Call Now</a>
           </div>
           <div class="heroMeta">
             <span>881 New Britain Ave</span>
@@ -260,6 +280,34 @@
           <h2>Built from Gabriel's kitchen experiments.</h2>
           <p>881 Grab & Go mixes Jamaican comfort food with the bold, fast-paced sandwich style Gabriel discovered in Philadelphia. By experimenting with sauces, breads, fillings, and loaded sandwich builds, he created a fresh take on island food made for Hartford.</p>
           <p>From oxtail plates and jerk chicken to grab-and-go sandwiches packed with Jamaican flavor and street-style energy, the menu is built to feel familiar, new, and easy to crave.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="visitSection wrap" id="location" aria-labelledby="visit-title">
+      <div class="visitPanel">
+        <div class="visitDetails">
+          <p class="visitEyebrow">Visit 881 Grab &amp; Go</p>
+          <h2 id="visit-title">Find us in Hartford.</h2>
+          <address class="visitContact">
+            <a href="https://www.google.com/maps/search/?api=1&query=881%20New%20Britain%20Ave%2C%20Hartford%2C%20CT%2006106">881 New Britain Ave<br>Hartford, CT 06106</a>
+            <a href="tel:+18603082393">(860) 308-2393</a>
+          </address>
+          <a class="visitDirections" href="https://www.google.com/maps/search/?api=1&query=881%20New%20Britain%20Ave%2C%20Hartford%2C%20CT%2006106">Get directions</a>
+        </div>
+        <div class="visitHours">
+          <h3 id="visit-hours">Hours</h3>
+          <table aria-labelledby="visit-hours">
+            <tbody>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+              <tr><th scope="row">Monday</th><td>11 AM – 7 PM</td></tr>
+              <tr><th scope="row">Tuesday</th><td>11 AM – 7 PM</td></tr>
+              <tr><th scope="row">Wednesday</th><td>11 AM – 7 PM</td></tr>
+              <tr><th scope="row">Thursday</th><td>11 AM – 7 PM</td></tr>
+              <tr><th scope="row">Friday</th><td>11 AM – 9 PM</td></tr>
+              <tr><th scope="row">Saturday</th><td>11 AM – 9 PM</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -361,33 +409,6 @@
       </div>
     </section>
 
-    <section class="section wrap" id="location">
-      <div class="locationGrid">
-        <div class="locationCard">
-          <h2>Find us in Hartford.</h2>
-          <p>881 New Britain Ave<br>Hartford, CT 06106</p>
-          <p style="margin-top:12px"><a href="tel:+18603082393">(860) 308-2393</a></p>
-          <div class="contactActions">
-            <a class="btn primary" href="https://toast.app/r/881-grab-go/order">Order Online</a>
-            <a class="btn light" href="tel:+18603082393">Call Now</a>
-            <a class="btn light" href="https://www.google.com/maps/search/?api=1&query=881%20New%20Britain%20Ave%2C%20Hartford%2C%20CT%2006106">Get Directions</a>
-          </div>
-        </div>
-        <div class="locationCard">
-          <h2>Hours.</h2>
-          <div class="hours">
-            <div class="hoursRow"><b>Monday</b><span>11 AM-7 PM</span></div>
-            <div class="hoursRow"><b>Tuesday</b><span>11 AM-7 PM</span></div>
-            <div class="hoursRow"><b>Wednesday</b><span>11 AM-7 PM</span></div>
-            <div class="hoursRow"><b>Thursday</b><span>11 AM-7 PM</span></div>
-            <div class="hoursRow"><b>Friday</b><span>11 AM-9 PM</span></div>
-            <div class="hoursRow"><b>Saturday</b><span>11 AM-9 PM</span></div>
-            <div class="hoursRow"><b>Sunday</b><span>Closed</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section wrap">
       <div class="finalCta">
         <h2>Hungry? Your next plate starts here.</h2>
@@ -468,6 +489,6 @@
     });
   </script>
   <script async src="//www.instagram.com/embed.js"></script>
-<script type="module" src="./assets/site-menu.js?v=ee83b52760b6"></script>
+<script type="module" src="./assets/site-menu.js?v=eed3d750b092"></script>
 </body>
 </html>

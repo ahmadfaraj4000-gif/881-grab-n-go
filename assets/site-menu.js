@@ -6,10 +6,12 @@ const settings = {
   "action": ".btn.primary",
   "breakpoint": 960,
   "profiles": [
+    ["Call", "tel:+18603082393"],
     [
       "Instagram",
       "https://www.instagram.com/eight.eighty.one/"
-    ]
+    ],
+    ["TikTok", "https://www.tiktok.com/@eight.eighty.one"]
   ],
   "fallback": "<a aria-label=\"881 Grab and Go home\" class=\"brand\" href=\"index.html\">\n<img alt=\"881 Grab &amp; Go logo\" src=\"assets/logo.png\"/>\n<span>881 Grab &amp; Go</span>\n</a><nav aria-label=\"Main navigation\" class=\"links\">\n<a href=\"index.html#about\">About</a>\n<a href=\"index.html#featured\">Best Sellers</a>\n<a href=\"index.html#first-timers\">First Timers</a>\n<a href=\"index.html#location\">Location</a>\n<a href=\"tel:+18603082393\">Call</a>\n<a class=\"btn primary\" href=\"https://toast.app/r/881-grab-go/order\">Order Online</a>\n</nav>",
   "links": "\n<a href=\"index.html#about\">About</a>\n<a href=\"index.html#featured\">Best Sellers</a>\n<a href=\"index.html#first-timers\">First Timers</a>\n<a href=\"index.html#location\">Location</a>\n<a href=\"tel:+18603082393\">Call</a>\n<a class=\"btn primary\" href=\"https://toast.app/r/881-grab-go/order\">Order Online</a>\n"
@@ -73,10 +75,12 @@ function setupNavigation() {
     pairs.set(link,source);
   }
   for (const link of mobileSource.querySelectorAll('a[href],button')) {
-    if (link !== action) copyAction(link,panel.querySelector('.mn-list'),'mn-link');
+    if (link !== action && !link.href.startsWith('tel:')) copyAction(link,panel.querySelector('.mn-list'),'mn-link');
   }
   if (action) copyAction(action,scroll,'mn-action');
   const icons = {
+  "Call": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z\"/></svg>",
+  "TikTok": "<svg aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M15 3c.4 3 2.1 4.9 5 5.2v3.3c-1.9-.1-3.5-.7-5-1.8V16a5 5 0 1 1-5-5c.3 0 .7 0 1 .1v3.5a2 2 0 1 0 1.4 1.9V3h2.6z\"></path></svg>",
   "Instagram": "<svg aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"0 0 448 512\" xmlns=\"http://www.w3.org/2000/svg\"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d=\"M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z\"></path></svg>"
 };
   function profiles() {
@@ -85,9 +89,11 @@ function setupNavigation() {
     for (const [name,url] of settings.profiles) {
       const link = document.createElement('a');
       link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label',name);
+      if (name !== 'Call') {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      link.setAttribute('aria-label',name === 'Call' ? 'Call 881 Grab & Go' : name);
       link.innerHTML = icons[name];
       group.append(link);
     }
@@ -105,7 +111,8 @@ function setupNavigation() {
       if (desktopAction) {
         const controls = document.createElement('div');
         controls.className = 'mn-desktop-actions';
-        desktopAction.before(controls);
+        navigation.querySelector('a[href^="tel:"]')?.remove();
+        bar.append(controls);
         controls.append(desktop, desktopAction);
 
       } else bar.append(desktop);
